@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="1040" height="560" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <title>A mount's feature, measured from the sensor's reference point</title>
+  <defs>
+    <marker id="ax" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d62728"/></marker>
+    <marker id="ay" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#17913a"/></marker>
+    <marker id="az" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fd1"/></marker>
+    <marker id="ap" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8250df"/></marker>
+    <marker id="dm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6370"/></marker>
+    <marker id="dk" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2127"/></marker>
+    <style>
+      .t { fill: #1d2127; font-size: 15px; }
+      .b { font-weight: 600; }
+      .s { fill: #5b6370; font-size: 13px; }
+      .h { fill: #1d2127; font-size: 17px; font-weight: 600; }
+      .ax { font-size: 15px; font-weight: 700; }
+      .lead { stroke: #8a929e; stroke-width: 1.2; fill: none; }
+      .dim { stroke: #5b6370; stroke-width: 1.3; fill: none; }
+      .ext { stroke: #9aa1ab; stroke-width: 1; stroke-dasharray: 4 3; fill: none; }
+      .mono { font-family: Consolas, Menlo, 'DejaVu Sans Mono', monospace; font-size: 14px; fill: #1d2127; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1040" height="560" rx="14" fill="#ffffff"/>
+<line x1="610" y1="24" x2="610" y2="456" stroke="#e3e6ea" stroke-width="1.5"/>
+<text class="h" x="24.0" y="38.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">Seen from the thumb side</text><text class="h" x="24.0" y="38.0" text-anchor="start">Seen from the thumb side</text>
+<g transform="translate(196.0 370.0)">
+<path d="M376,-138 L30,-138 Q-30,-138 -34,-82 Q-30,-26 30,-26 L376,-26" fill="#f2e6da" stroke="#c9b7a6" stroke-width="3"/>
+<rect x="-4" y="-142" width="104" height="6" rx="3" fill="#faf5f0" stroke="#d8c8ba" stroke-width="1.2"/>
+<path d="M154,-178 L0,-178 Q-50,-178 -50,-128 L-50,-60 Q-50,-10 0,-10 L154,-10" fill="#f6d9ab" fill-opacity="0.78" stroke="#c98a2e" stroke-width="2.5"/>
+<rect x="-26" y="-11" width="52" height="11" rx="3" fill="#c98a2e"/>
+<rect x="0" y="-166" width="96" height="28" rx="6" fill="#3d4451"/>
+</g>
+<line x1="244.0" y1="218.0" x2="336.0" y2="218.0" stroke="#d62728" stroke-width="3" marker-end="url(#ax)"/>
+<line x1="244.0" y1="218.0" x2="244.0" y2="126.0" stroke="#1f6fd1" stroke-width="3" marker-end="url(#az)"/>
+<text class="ax" x="344.0" y="223.0" text-anchor="start" style="fill: #d62728;" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">+x</text><text class="ax" x="344.0" y="223.0" text-anchor="start" style="fill: #d62728;">+x</text>
+<text class="ax" x="252.0" y="122.0" text-anchor="start" style="fill: #1f6fd1;" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">+z</text><text class="ax" x="252.0" y="122.0" text-anchor="start" style="fill: #1f6fd1;">+z</text>
+<text class="ax" x="230.0" y="208.0" text-anchor="end" style="fill: #17913a;" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">+y</text><text class="ax" x="230.0" y="208.0" text-anchor="end" style="fill: #17913a;">+y</text>
+<line x1="244.0" y1="218.0" x2="200.0" y2="358.0" stroke="#8250df" stroke-width="3" marker-end="url(#ap)"/>
+<circle cx="244.0" cy="218.0" r="8" fill="#ffffff" stroke="#17913a" stroke-width="2.5"/><path d="M239.0,213.0 L249.0,223.0 M239.0,223.0 L249.0,213.0" stroke="#17913a" stroke-width="2.2"/>
+<circle cx="196.0" cy="370.0" r="7" fill="#ffffff" stroke="#8250df" stroke-width="2.4"/><path d="M185.0,370.0 L207.0,370.0 M196.0,359.0 L196.0,381.0" stroke="#8250df" stroke-width="1.6"/>
+<path class="ext" d="M196,384 L196,424 M244,230 L244,424"/>
+<line class="dim" x1="196" y1="416" x2="244" y2="416" marker-start="url(#dm)" marker-end="url(#dm)"/>
+<text class="t b" x="220.0" y="438.0" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">dx = -6 mm</text><text class="t b" x="220.0" y="438.0" text-anchor="middle">dx = -6 mm</text>
+<path class="ext" d="M256,218 L422,218 M226,370 L422,370"/>
+<line class="dim" x1="414" y1="218" x2="414" y2="370" marker-start="url(#dm)" marker-end="url(#dm)"/>
+<text class="t b" x="426.0" y="299.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">dz = -19 mm</text><text class="t b" x="426.0" y="299.0" text-anchor="start">dz = -19 mm</text>
+<path class="lead" d="M238,210 L208,148 L188,148"/>
+<text class="t b" x="182.0" y="144.0" text-anchor="end" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">Reference point</text><text class="t b" x="182.0" y="144.0" text-anchor="end">Reference point</text>
+<text class="s" x="182.0" y="162.0" text-anchor="end" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">finger.position</text><text class="s" x="182.0" y="162.0" text-anchor="end">finger.position</text>
+<path class="lead" d="M284,212 L314,172 L458,172"/>
+<text class="t b" x="464.0" y="168.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">Fingertip sensor</text><text class="t b" x="464.0" y="168.0" text-anchor="start">Fingertip sensor</text>
+<text class="s" x="464.0" y="186.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">on the nail</text><text class="s" x="464.0" y="186.0" text-anchor="start">on the nail</text>
+<path class="lead" d="M316,360 L336,400"/>
+<text class="t b" x="342.0" y="414.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">Your mount</text><text class="t b" x="342.0" y="414.0" text-anchor="start">Your mount</text>
+<text class="t b" x="164.0" y="380.0" text-anchor="end" style="fill: #8250df;" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">Feature</text><text class="t b" x="164.0" y="380.0" text-anchor="end" style="fill: #8250df;">Feature</text>
+<text class="s" x="164.0" y="398.0" text-anchor="end" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">the pad's contact point</text><text class="s" x="164.0" y="398.0" text-anchor="end">the pad's contact point</text>
+<text class="t b" x="242.0" y="304.0" text-anchor="start" style="fill: #8250df;" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">offset</text><text class="t b" x="242.0" y="304.0" text-anchor="start" style="fill: #8250df;">offset</text>
+<text class="h" x="636.0" y="38.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">Seen from above (the nail)</text><text class="h" x="636.0" y="38.0" text-anchor="start">Seen from above (the nail)</text>
+<path d="M1010,156 L760,156 Q708,156 704,220 Q708,284 760,284 L1010,284" fill="#f2e6da" stroke="#c9b7a6" stroke-width="3"/>
+<path d="M926,140 L728,140 Q684,140 684,184 L684,256 Q684,300 728,300 L926,300" fill="#f6d9ab" fill-opacity="0.78" stroke="#c98a2e" stroke-width="2.5"/>
+<rect x="772" y="180" width="96" height="80" rx="8" fill="#3d4451"/>
+<rect x="746" y="194" width="52" height="52" rx="4" fill="none" stroke="#c98a2e" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="820.0" y1="220.0" x2="912.0" y2="220.0" stroke="#d62728" stroke-width="3" marker-end="url(#ax)"/>
+<line x1="820.0" y1="220.0" x2="820.0" y2="128.0" stroke="#17913a" stroke-width="3" marker-end="url(#ay)"/>
+<text class="ax" x="920.0" y="225.0" text-anchor="start" style="fill: #d62728;" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">+x</text><text class="ax" x="920.0" y="225.0" text-anchor="start" style="fill: #d62728;">+x</text>
+<text class="ax" x="828.0" y="124.0" text-anchor="start" style="fill: #17913a;" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">+y</text><text class="ax" x="828.0" y="124.0" text-anchor="start" style="fill: #17913a;">+y</text>
+<line x1="811.0" y1="220.0" x2="784.0" y2="220.0" stroke="#8250df" stroke-width="3" marker-end="url(#ap)"/>
+<circle cx="820.0" cy="220.0" r="8" fill="#ffffff" stroke="#1f6fd1" stroke-width="2.5"/><circle cx="820.0" cy="220.0" r="2.8" fill="#1f6fd1"/>
+<circle cx="772.0" cy="220.0" r="7" fill="#ffffff" stroke="#8250df" stroke-width="2.4"/><path d="M761.0,220.0 L783.0,220.0 M772.0,209.0 L772.0,231.0" stroke="#8250df" stroke-width="1.6"/>
+<text class="ax" x="806.0" y="170.0" text-anchor="end" style="fill: #1f6fd1;" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">+z</text><text class="ax" x="806.0" y="170.0" text-anchor="end" style="fill: #1f6fd1;">+z</text>
+<text class="s" x="636.0" y="342.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">The pad is under the fingertip (dashed), on the</text><text class="s" x="636.0" y="342.0" text-anchor="start">The pad is under the fingertip (dashed), on the</text>
+<text class="s" x="636.0" y="361.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">sensor's centerline: dy = 0.</text><text class="s" x="636.0" y="361.0" text-anchor="start">sensor's centerline: dy = 0.</text>
+<text class="s" x="636.0" y="399.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">A left-hand mount that mirrors a right-hand one</text><text class="s" x="636.0" y="399.0" text-anchor="start">A left-hand mount that mirrors a right-hand one</text>
+<text class="s" x="636.0" y="418.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">has the opposite sign of dy.</text><text class="s" x="636.0" y="418.0" text-anchor="start">has the opposite sign of dy.</text>
+<line x1="24" y1="470" x2="1016" y2="470" stroke="#e3e6ea" stroke-width="1.5"/>
+<text class="t" x="24.0" y="498.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">The offset is the feature measured from the reference point along the sensor's own axes: (dx, dy, dz) = (-6, 0, -19) mm here.</text><text class="t" x="24.0" y="498.0" text-anchor="start">The offset is the feature measured from the reference point along the sensor's own axes: (dx, dy, dz) = (-6, 0, -19) mm here.</text>
+<text class="t" x="24.0" y="522.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"><tspan fill="#d62728" font-weight="700">+x</tspan> toward the knuckle, <tspan fill="#17913a" font-weight="700">+y</tspan> across the nail, <tspan fill="#1f6fd1" font-weight="700">+z</tspan> out of the nail. It turns with the fingertip.</text><text class="t" x="24.0" y="522.0" text-anchor="start"><tspan fill="#d62728" font-weight="700">+x</tspan> toward the knuckle, <tspan fill="#17913a" font-weight="700">+y</tspan> across the nail, <tspan fill="#1f6fd1" font-weight="700">+z</tspan> out of the nail. It turns with the fingertip.</text>
+<text class="s" x="24.0" y="546.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">⊙ points toward you, ⊗ away from you.</text><text class="s" x="24.0" y="546.0" text-anchor="start">⊙ points toward you, ⊗ away from you.</text>
+</svg>

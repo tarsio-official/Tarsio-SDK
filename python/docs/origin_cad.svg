@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="1040" height="560" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <title>Taking the offset from CAD</title>
+  <defs>
+    <marker id="ax" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d62728"/></marker>
+    <marker id="ay" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#17913a"/></marker>
+    <marker id="az" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fd1"/></marker>
+    <marker id="ap" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8250df"/></marker>
+    <marker id="dm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6370"/></marker>
+    <marker id="dk" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2127"/></marker>
+    <style>
+      .t { fill: #1d2127; font-size: 15px; }
+      .b { font-weight: 600; }
+      .s { fill: #5b6370; font-size: 13px; }
+      .h { fill: #1d2127; font-size: 17px; font-weight: 600; }
+      .ax { font-size: 15px; font-weight: 700; }
+      .lead { stroke: #8a929e; stroke-width: 1.2; fill: none; }
+      .dim { stroke: #5b6370; stroke-width: 1.3; fill: none; }
+      .ext { stroke: #9aa1ab; stroke-width: 1; stroke-dasharray: 4 3; fill: none; }
+      .mono { font-family: Consolas, Menlo, 'DejaVu Sans Mono', monospace; font-size: 14px; fill: #1d2127; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1040" height="560" rx="14" fill="#ffffff"/>
+<text class="h" x="24.0" y="38.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">In your CAD assembly</text><text class="h" x="24.0" y="38.0" text-anchor="start">In your CAD assembly</text>
+<rect x="24" y="56" width="560" height="460" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+<path d="M44,58 L44,514 M68,58 L68,514 M92,58 L92,514 M116,58 L116,514 M140,58 L140,514 M164,58 L164,514 M188,58 L188,514 M212,58 L212,514 M236,58 L236,514 M260,58 L260,514 M284,58 L284,514 M308,58 L308,514 M332,58 L332,514 M356,58 L356,514 M380,58 L380,514 M404,58 L404,514 M428,58 L428,514 M452,58 L452,514 M476,58 L476,514 M500,58 L500,514 M524,58 L524,514 M548,58 L548,514 M572,58 L572,514 M26,76 L582,76 M26,100 L582,100 M26,124 L582,124 M26,148 L582,148 M26,172 L582,172 M26,196 L582,196 M26,220 L582,220 M26,244 L582,244 M26,268 L582,268 M26,292 L582,292 M26,316 L582,316 M26,340 L582,340 M26,364 L582,364 M26,388 L582,388 M26,412 L582,412 M26,436 L582,436 M26,460 L582,460 M26,484 L582,484 M26,508 L582,508" stroke="#e6eaef" stroke-width="1"/>
+<g transform="translate(210.0 430.0)">
+<path d="M154,-178 L0,-178 Q-50,-178 -50,-128 L-50,-60 Q-50,-10 0,-10 L154,-10 Z" fill="#f6d9ab" fill-opacity="0.78" stroke="#c98a2e" stroke-width="2.5"/>
+<rect x="-26" y="-11" width="52" height="11" rx="3" fill="#c98a2e"/>
+<rect x="0" y="-166" width="96" height="28" rx="6" fill="#3d4451"/>
+</g>
+<line x1="258" y1="278" x2="210" y2="430" stroke="#8250df" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="258.0" y1="278.0" x2="322.0" y2="278.0" stroke="#d62728" stroke-width="2.5" marker-end="url(#ax)"/>
+<line x1="258.0" y1="278.0" x2="258.0" y2="214.0" stroke="#1f6fd1" stroke-width="2.5" marker-end="url(#az)"/>
+<circle cx="258.0" cy="278.0" r="6.5" fill="#ffffff" stroke="#17913a" stroke-width="2.5"/><path d="M254.0,274.0 L262.0,282.0 M254.0,282.0 L262.0,274.0" stroke="#17913a" stroke-width="2.2"/>
+<text class="ax" x="328.0" y="283.0" text-anchor="start" style="fill: #d62728; font-size: 13px;" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">X</text><text class="ax" x="328.0" y="283.0" text-anchor="start" style="fill: #d62728; font-size: 13px;">X</text>
+<text class="ax" x="265.0" y="210.0" text-anchor="start" style="fill: #1f6fd1; font-size: 13px;" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">Z</text><text class="ax" x="265.0" y="210.0" text-anchor="start" style="fill: #1f6fd1; font-size: 13px;">Z</text>
+<text class="ax" x="247.0" y="298.0" text-anchor="end" style="fill: #17913a; font-size: 13px;" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">Y</text><text class="ax" x="247.0" y="298.0" text-anchor="end" style="fill: #17913a; font-size: 13px;">Y</text>
+<text class="t b" x="352.0" y="283.0" text-anchor="start" style="fill: #1d2127;" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">CS_Sensor</text><text class="t b" x="352.0" y="283.0" text-anchor="start" style="fill: #1d2127;">CS_Sensor</text>
+<line x1="210.0" y1="430.0" x2="274.0" y2="430.0" stroke="#d62728" stroke-width="2.5" marker-end="url(#ax)"/>
+<line x1="210.0" y1="430.0" x2="210.0" y2="366.0" stroke="#1f6fd1" stroke-width="2.5" marker-end="url(#az)"/>
+<circle cx="210.0" cy="430.0" r="6.5" fill="#ffffff" stroke="#17913a" stroke-width="2.5"/><path d="M206.0,426.0 L214.0,434.0 M206.0,434.0 L214.0,426.0" stroke="#17913a" stroke-width="2.2"/>
+<text class="ax" x="280.0" y="435.0" text-anchor="start" style="fill: #d62728; font-size: 13px;" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">X</text><text class="ax" x="280.0" y="435.0" text-anchor="start" style="fill: #d62728; font-size: 13px;">X</text>
+<text class="ax" x="217.0" y="362.0" text-anchor="start" style="fill: #1f6fd1; font-size: 13px;" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">Z</text><text class="ax" x="217.0" y="362.0" text-anchor="start" style="fill: #1f6fd1; font-size: 13px;">Z</text>
+<text class="ax" x="199.0" y="450.0" text-anchor="end" style="fill: #17913a; font-size: 13px;" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">Y</text><text class="ax" x="199.0" y="450.0" text-anchor="end" style="fill: #17913a; font-size: 13px;">Y</text>
+<text class="t b" x="190.0" y="464.0" text-anchor="start" style="fill: #8250df;" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">CS_Pad</text><text class="t b" x="190.0" y="464.0" text-anchor="start" style="fill: #8250df;">CS_Pad</text>
+<path class="lead" d="M214,268 L148,220"/>
+<circle cx="136" cy="212" r="12" fill="#1d2127"/><text x="136" y="217" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+<text class="s" x="136.0" y="190.0" text-anchor="middle" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">the sensor model</text><text class="s" x="136.0" y="190.0" text-anchor="middle">the sensor model</text>
+<circle cx="228" cy="222" r="12" fill="#1d2127"/><text x="228" y="227" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+<circle cx="158" cy="394" r="12" fill="#1d2127"/><text x="158" y="399" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+<circle cx="260" cy="350" r="12" fill="#1d2127"/><text x="260" y="355" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+<text class="t b" x="378.0" y="208.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">Your mount</text><text class="t b" x="378.0" y="208.0" text-anchor="start">Your mount</text>
+<text class="s" x="378.0" y="226.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">with the sensor model mated</text><text class="s" x="378.0" y="226.0" text-anchor="start">with the sensor model mated</text>
+<text class="s" x="378.0" y="244.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">in it as your parts hold it</text><text class="s" x="378.0" y="244.0" text-anchor="start">in it as your parts hold it</text>
+<text class="h" x="616.0" y="38.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">Measure CS_Pad from CS_Sensor</text><text class="h" x="616.0" y="38.0" text-anchor="start">Measure CS_Pad from CS_Sensor</text>
+<rect x="616" y="56" width="400" height="152" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text class="s" x="634.0" y="84.0" text-anchor="start" style="font-weight: 600;" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">Position, in CS_Sensor's axes</text><text class="s" x="634.0" y="84.0" text-anchor="start" style="font-weight: 600;">Position, in CS_Sensor's axes</text>
+<text x="640" y="112" font-size="15" font-weight="700" fill="#d62728">X</text>
+<text class="mono" x="776" y="112" text-anchor="end">-6.00 mm</text>
+<text x="640" y="138" font-size="15" font-weight="700" fill="#17913a">Y</text>
+<text class="mono" x="776" y="138" text-anchor="end">0.00 mm</text>
+<text x="640" y="164" font-size="15" font-weight="700" fill="#1f6fd1">Z</text>
+<text class="mono" x="776" y="164" text-anchor="end">-19.00 mm</text>
+<text class="s" x="812.0" y="128.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">the feature's position:</text><text class="s" x="812.0" y="128.0" text-anchor="start">the feature's position:</text>
+<text class="s" x="812.0" y="146.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">the offset</text><text class="s" x="812.0" y="146.0" text-anchor="start">the offset</text>
+<text class="mono" x="640" y="192" fill="#5b6370">rotation 0, 0, 0 (axes aligned)</text>
+<line x1="816.0" y1="218.0" x2="816.0" y2="260.0" stroke="#1d2127" stroke-width="2.5" marker-end="url(#dk)"/>
+<text class="s" x="830.0" y="246.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">millimeters to meters</text><text class="s" x="830.0" y="246.0" text-anchor="start">millimeters to meters</text>
+<rect x="616" y="274" width="400" height="58" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="mono" x="632" y="298">MOUNTS = {"index": (</text>
+<text class="mono" x="648" y="320">(-0.006, 0, -0.019), tf.IDENTITY)}</text>
+<circle cx="628" cy="367" r="12" fill="#1d2127"/><text x="628" y="372" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+<text class="t" x="650.0" y="372.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">Mate the sensor model in your mount,</text><text class="t" x="650.0" y="372.0" text-anchor="start">Mate the sensor model in your mount,</text>
+<text class="s" x="650.0" y="391.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">as your parts really hold it.</text><text class="s" x="650.0" y="391.0" text-anchor="start">as your parts really hold it.</text>
+<circle cx="628" cy="411" r="12" fill="#1d2127"/><text x="628" y="416" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+<text class="t" x="650.0" y="416.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">CS_Sensor: at the model's origin, on its</text><text class="t" x="650.0" y="416.0" text-anchor="start">CS_Sensor: at the model's origin, on its</text>
+<text class="s" x="650.0" y="435.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">axes (they're the fingertip frame).</text><text class="s" x="650.0" y="435.0" text-anchor="start">axes (they're the fingertip frame).</text>
+<circle cx="628" cy="455" r="12" fill="#1d2127"/><text x="628" y="460" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+<text class="t" x="650.0" y="460.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">CS_Pad: at your feature (a point; axes</text><text class="t" x="650.0" y="460.0" text-anchor="start">CS_Pad: at your feature (a point; axes</text>
+<text class="s" x="650.0" y="479.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">too if the feature needs its own).</text><text class="s" x="650.0" y="479.0" text-anchor="start">too if the feature needs its own).</text>
+<circle cx="628" cy="499" r="12" fill="#1d2127"/><text x="628" y="504" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+<text class="t" x="650.0" y="504.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">Measure CS_Pad from CS_Sensor, in</text><text class="t" x="650.0" y="504.0" text-anchor="start">Measure CS_Pad from CS_Sensor, in</text>
+<text class="s" x="650.0" y="523.0" text-anchor="start" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">CS_Sensor's axes; write it in meters.</text><text class="s" x="650.0" y="523.0" text-anchor="start">CS_Sensor's axes; write it in meters.</text>
+</svg>

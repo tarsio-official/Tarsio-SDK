@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 620" width="1040" height="620" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <title>The hand frame and the fingertip frames</title>
+  <defs>
+    <marker id="hx" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d62728"/></marker>
+    <marker id="hy" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#17913a"/></marker>
+    <marker id="hz" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fd1"/></marker>
+    <marker id="fx" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d62728"/></marker>
+    <marker id="fy" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#17913a"/></marker>
+    <marker id="fz" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fd1"/></marker>
+    <style>
+      .t { fill: #1d2127; font-size: 15px; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+      .b { font-weight: 600; }
+      .s { fill: #5b6370; font-size: 13px; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+      .h { fill: #1d2127; font-size: 17px; font-weight: 600; }
+      .ax { font-size: 16px; font-weight: 700; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+      .lead { stroke: #8a929e; stroke-width: 1.2; fill: none; }
+      .skin { fill: #f2e6da; }
+      .edge { stroke: #c9b7a6; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1040" height="620" rx="14" fill="#ffffff"/>
+  <line x1="540" y1="24" x2="540" y2="520" stroke="#e3e6ea" stroke-width="1.5"/>
+
+  <!-- ================= left: the back of a right hand ================= -->
+  <text class="h" x="24" y="38">Seen from the back of a right hand</text>
+
+  <!-- outlines first, then the fills, so the fingers join the palm cleanly -->
+  <g stroke-linecap="round" class="edge" fill="none">
+    <line x1="190" y1="262" x2="190" y2="118" stroke-width="39"/>
+    <line x1="230" y1="262" x2="230" y2="92" stroke-width="39"/>
+    <line x1="270" y1="262" x2="270" y2="110" stroke-width="39"/>
+    <line x1="309" y1="266" x2="309" y2="152" stroke-width="34"/>
+    <line x1="190" y1="372" x2="108" y2="268" stroke-width="43"/>
+  </g>
+  <rect x="190.5" y="350" width="119" height="152" rx="20" class="skin edge" stroke-width="3"/>
+  <rect x="168.5" y="248.5" width="163" height="153" rx="38" class="skin edge" stroke-width="3"/>
+  <g stroke-linecap="round" stroke="#f2e6da" fill="none">
+    <line x1="190" y1="262" x2="190" y2="118" stroke-width="36"/>
+    <line x1="230" y1="262" x2="230" y2="92" stroke-width="36"/>
+    <line x1="270" y1="262" x2="270" y2="110" stroke-width="36"/>
+    <line x1="309" y1="266" x2="309" y2="152" stroke-width="31"/>
+    <line x1="190" y1="372" x2="108" y2="268" stroke-width="40"/>
+  </g>
+  <rect x="194" y="352" width="112" height="60" fill="#f2e6da"/>
+  <!-- nails -->
+  <g fill="#faf5f0" stroke="#d8c8ba" stroke-width="1.5">
+    <rect x="179" y="106" width="22" height="27" rx="8"/>
+    <rect x="219" y="80" width="22" height="27" rx="8"/>
+    <rect x="259" y="98" width="22" height="27" rx="8"/>
+    <rect x="299.5" y="142" width="19" height="24" rx="7"/>
+    <ellipse cx="114" cy="276" rx="10" ry="14" transform="rotate(-38.3 114 276)"/>
+  </g>
+  <!-- the tracker module on the back of the hand -->
+  <rect x="204" y="256" width="88" height="70" rx="12" fill="#3d4451"/>
+
+  <!-- hand frame at the origin -->
+  <line x1="236" y1="276" x2="138" y2="276" stroke="#d62728" stroke-width="5" marker-end="url(#hx)"/>
+  <line x1="236" y1="276" x2="236" y2="404" stroke="#17913a" stroke-width="5" marker-end="url(#hy)"/>
+  <circle cx="236" cy="276" r="10" fill="#ffffff" stroke="#1f6fd1" stroke-width="3"/>
+  <circle cx="236" cy="276" r="3.5" fill="#1f6fd1"/>
+  <text class="ax" x="150" y="262" fill="#d62728" text-anchor="middle">+x</text>
+  <text class="ax" x="248" y="420" fill="#17913a">+y</text>
+  <text class="t" x="274" y="420">toward the wrist</text>
+  <text x="268" y="314" text-anchor="middle" font-size="13" fill="#ffffff">origin</text>
+
+  <!-- fingertip frame on the middle finger's nail -->
+  <line x1="230" y1="93" x2="230" y2="140" stroke="#d62728" stroke-width="3" marker-end="url(#fx)"/>
+  <line x1="230" y1="93" x2="276" y2="93" stroke="#17913a" stroke-width="3" marker-end="url(#fy)"/>
+  <circle cx="230" cy="93" r="7.5" fill="#ffffff" stroke="#1f6fd1" stroke-width="2.5"/>
+  <circle cx="230" cy="93" r="2.6" fill="#1f6fd1"/>
+  <text class="ax" x="222" y="152" fill="#d62728" text-anchor="end" font-size="14">+x</text>
+  <text class="ax" x="284" y="88" fill="#17913a" font-size="14">+y</text>
+
+  <!-- annotations -->
+  <path class="lead" d="M 238 88 L 296 62 L 340 62"/>
+  <text class="t b" x="346" y="58">Fingertip frame</text>
+  <text class="s" x="346" y="78">the fingertip sensor on each nail</text>
+  <text class="t" x="346" y="100"><tspan fill="#1f6fd1" font-weight="700">+z</tspan> toward you:</text>
+  <text class="t" x="346" y="120">out of the nail</text>
+
+  <path class="lead" d="M 246 272 L 318 222 L 340 222"/>
+  <text class="t b" x="346" y="218">Hand frame</text>
+  <text class="s" x="346" y="238">the tracker module on the</text>
+  <text class="s" x="346" y="255">back of the hand</text>
+  <text class="t" x="346" y="278"><tspan fill="#1f6fd1" font-weight="700">+z</tspan> toward you:</text>
+  <text class="t" x="346" y="298">out of the back of the hand</text>
+
+  <!-- ================= right: side view from the thumb side ================= -->
+  <text class="h" x="564" y="38">Seen from the thumb side, hand flat</text>
+
+  <g stroke-linecap="round" fill="none">
+    <line x1="770" y1="280" x2="600" y2="280" stroke="#c9b7a6" stroke-width="33"/>
+  </g>
+  <rect x="898.5" y="266.5" width="140" height="57" fill="#f2e6da" stroke="#c9b7a6" stroke-width="3"/>
+  <rect x="758.5" y="258.5" width="165" height="65" rx="26" fill="#f2e6da" stroke="#c9b7a6" stroke-width="3"/>
+  <rect x="900" y="268" width="140" height="54" fill="#f2e6da"/>
+  <line x1="770" y1="280" x2="600" y2="280" stroke="#f2e6da" stroke-width="30" stroke-linecap="round"/>
+  <rect x="770" y="266" width="10" height="28" fill="#f2e6da"/>
+  <!-- nail, fingertip sensor, tracker module -->
+  <rect x="590" y="262" width="36" height="5" rx="2" fill="#faf5f0" stroke="#d8c8ba" stroke-width="1"/>
+  <rect x="594" y="252" width="28" height="11" rx="3" fill="#3d4451"/>
+  <rect x="780" y="238" width="104" height="22" rx="8" fill="#3d4451"/>
+
+  <!-- hand frame -->
+  <line x1="796" y1="249" x2="900" y2="249" stroke="#17913a" stroke-width="5" marker-end="url(#hy)"/>
+  <line x1="796" y1="249" x2="796" y2="150" stroke="#1f6fd1" stroke-width="5" marker-end="url(#hz)"/>
+  <circle cx="796" cy="249" r="10" fill="#ffffff" stroke="#d62728" stroke-width="3"/>
+  <circle cx="796" cy="249" r="3.5" fill="#d62728"/>
+  <text class="t" x="1018" y="232" text-anchor="end"><tspan class="ax" fill="#17913a">+y</tspan> toward the wrist</text>
+  <text class="ax" x="808" y="160" fill="#1f6fd1">+z</text>
+  <text class="t" x="836" y="160">out of the back of the hand</text>
+  <path class="lead" d="M 800 260 L 818 296"/>
+  <text class="ax" x="812" y="314" fill="#d62728">+x</text>
+  <text class="t" x="840" y="314">toward you (the thumb side)</text>
+
+  <!-- fingertip frame -->
+  <line x1="608" y1="257" x2="660" y2="257" stroke="#d62728" stroke-width="3" marker-end="url(#fx)"/>
+  <line x1="608" y1="257" x2="608" y2="205" stroke="#1f6fd1" stroke-width="3" marker-end="url(#fz)"/>
+  <circle cx="608" cy="257" r="7.5" fill="#ffffff" stroke="#17913a" stroke-width="2.5"/>
+  <line x1="602.7" y1="251.7" x2="613.3" y2="262.3" stroke="#17913a" stroke-width="2.2"/>
+  <line x1="613.3" y1="251.7" x2="602.7" y2="262.3" stroke="#17913a" stroke-width="2.2"/>
+  <text class="ax" x="668" y="262" fill="#d62728" font-size="14">+x</text>
+  <text class="t" x="628" y="240">toward the knuckle</text>
+  <text class="ax" x="616" y="206" fill="#1f6fd1" font-size="14">+z</text>
+  <text class="t" x="642" y="206">out of the nail</text>
+  <path class="lead" d="M 604 266 L 590 330"/>
+  <text class="ax" x="572" y="348" fill="#17913a" font-size="14">+y</text>
+  <text class="t" x="598" y="348">away from you (across the nail)</text>
+
+  <text class="s" x="572" y="400">The fingers point along the hand's −y. A straight, flat finger's</text>
+  <text class="s" x="572" y="420">fingertip frame is the hand frame turned 90° about z:</text>
+  <text class="s" x="572" y="440">its +x along the hand's +y, its +y along the hand's −x.</text>
+
+  <!-- ================= key ================= -->
+  <line x1="24" y1="532" x2="1016" y2="532" stroke="#e3e6ea" stroke-width="1.5"/>
+  <text class="t" x="24" y="562"><tspan fill="#d62728" font-weight="700">x</tspan> <tspan fill="#17913a" font-weight="700">y</tspan> <tspan fill="#1f6fd1" font-weight="700">z</tspan>:  thick arrows, the hand frame; thin arrows, a fingertip frame.   ⊙ points toward you, ⊗ away from you.</text>
+  <text class="t" x="24" y="590">A left hand wears both parts the same way: its +x points toward the little finger, and a fingertip's +y toward the thumb.</text>
+</svg>

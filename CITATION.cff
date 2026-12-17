@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software in your work, please cite it as below."
+title: "Tarsio Python SDK"
+abstract: >-
+  A pure-Python SDK for reading live hand tracking from Tarsio devices: fingertip
+  poses, hand orientation, per-finger status, re-zeroing, recording to files, and
+  two-hand capture over USB-C.
+type: software
+authors:
+  - name: "Tarsio Technology"
+version: "0.1.0"
+date-released: "2027-12-07"
+license: MIT
+repository-code: "https://github.com/tarsio-official/Tarsio-SDK"
+url: "https://tarsio-official.github.io/Tarsio-SDK/"
+keywords:
+  - hand tracking
+  - teleoperation
+  - robot learning
+  - virtual reality
+  - fingertip pose

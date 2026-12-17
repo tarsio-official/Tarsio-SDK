@@ -1,0 +1,47 @@
+# Builds the Tarsio SDK docs site (MkDocs + mkdocstrings) from python/ and publishes it to GitHub Pages:
+# https://tarsio-official.github.io/Tarsio-SDK/
+# Needs the repo's Settings -> Pages -> "Build and deployment -> Source" set to "GitHub Actions".
+
+name: Docs
+
+on:
+  push:
+    branches: [main]
+    paths: ["python/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[docs]"
+      - run: mkdocs build --strict
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: python/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

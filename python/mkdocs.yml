@@ -1,0 +1,58 @@
+site_name: Tarsio Python SDK
+site_description: Live hand tracking from Tarsio devices — finger poses, hand orientation, recording, two hands.
+site_url: https://tarsio-official.github.io/Tarsio-SDK/
+repo_url: https://github.com/tarsio-official/Tarsio-SDK
+repo_name: tarsio-official/Tarsio-SDK
+docs_dir: docs
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.tracking
+    - content.code.copy
+    - search.suggest
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]        # the tarsio package lives under src/
+          options:
+            show_root_heading: true
+            show_source: false
+            members_order: source
+            separate_signature: true
+            show_signature_annotations: true
+            docstring_section_style: list
+            filters: ["!^_"]  # hide private names (leading underscore)
+
+markdown_extensions:
+  - admonition
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - Guides:
+      - Coordinate frames: coordinate-frames.md
+      - File format: file-format.md
+      - Glossary: glossary.md
+  - API reference: api.md
