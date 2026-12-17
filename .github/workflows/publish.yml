@@ -1,0 +1,65 @@
+# Builds the Tarsio SDK from python/ and uploads it to PyPI as tarsio-sdk (https://pypi.org/project/tarsio-sdk/).
+# Runs when a GitHub release is published (its tag must be v<version>, e.g. v0.1.0), or by hand:
+# Actions -> Publish to PyPI -> Run workflow.
+# No token: PyPI's trusted publisher for tarsio-sdk names this repo, this file (publish.yml) and the environment "pypi".
+# PyPI takes each version only once, even after a delete: raise python/pyproject.toml's version before each release.
+
+name: Publish to PyPI
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Not actions/checkout: this repo uses SHA-256 object IDs (see docs.yml)
+      - name: Check out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          auth="$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c http.extraHeader="AUTHORIZATION: basic $auth" clone --depth 1 --branch "$GITHUB_REF_NAME" \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and check
+        working-directory: python
+        run: |
+          ver="$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")"
+          if [ "$GITHUB_EVENT_NAME" = release ] && [ "$GITHUB_REF_NAME" != "v$ver" ]; then
+            echo "::error::the release tag is $GITHUB_REF_NAME but python/pyproject.toml's version is $ver (tag it v$ver)"
+            exit 1
+          fi
+          if [ "$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/tarsio-sdk/$ver/json")" = 200 ]; then
+            echo "::error::tarsio-sdk $ver is already on PyPI: raise the version in python/pyproject.toml"
+            exit 1
+          fi
+          python -m pip install --upgrade build twine
+          python -m build
+          python -m twine check --strict dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: python/dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/tarsio-sdk/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
