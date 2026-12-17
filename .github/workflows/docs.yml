@@ -1,13 +1,14 @@
 # Builds the Tarsio SDK docs site (MkDocs + mkdocstrings) from python/ and publishes it to GitHub Pages:
 # https://tarsio-official.github.io/Tarsio-SDK/
 # Needs the repo's Settings -> Pages -> "Build and deployment -> Source" set to "GitHub Actions".
+# While the repo is private it only builds the site (a check that the docs still build); it publishes once public.
 
 name: Docs
 
 on:
   push:
     branches: [main]
-    paths: ["python/**"]
+    paths: ["python/**", ".github/workflows/docs.yml"]
   workflow_dispatch:
 
 permissions:
@@ -26,7 +27,16 @@ jobs:
       run:
         working-directory: python
     steps:
-      - uses: actions/checkout@v4
+      # Not actions/checkout: this repo uses SHA-256 object IDs, which actions/checkout fetches into a SHA-1
+      # repository and fails ("couldn't find remote ref"). git clone takes the object format from the remote.
+      - name: Check out
+        working-directory: .
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          auth="$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c http.extraHeader="AUTHORIZATION: basic $auth" clone --depth 1 --branch "$GITHUB_REF_NAME" \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -38,6 +48,8 @@ jobs:
 
   deploy:
     needs: build
+    # GitHub Pages can't publish from this private repo: skipped until the repo is public
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
