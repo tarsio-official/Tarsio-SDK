@@ -193,6 +193,26 @@ class ConnectTest(unittest.TestCase):
         finally:
             dev.close()
 
+    def test_a_port_another_program_holds(self):
+        # Tarsio Studio has the device: the open fails with pyserial's error, which the SDK says as a HandError (the
+        # CLI catches those: `tarsio info --port COM7` printed a traceback, 2026-12-17)
+        import serial
+        from unittest import mock
+        from tarsio import hand as H
+        busy = serial.SerialException("could not open port 'COM7': PermissionError(13, 'Access is denied.', None, 5)")
+        with mock.patch.object(serial, "Serial", side_effect=busy):
+            with self.assertRaises(tarsio.HandNotFound) as e:
+                tarsio.connect("COM7", start=False)
+            self.assertIn("another program", str(e.exception))
+            self.assertTrue(str(e.exception).startswith("COM7: "))
+            with mock.patch.object(H, "find_ports", lambda: ["COM7"]):
+                with self.assertRaises(tarsio.HandNotFound) as e:
+                    tarsio.connect(start=False)
+            self.assertIn("no device answered on COM7 (COM7: can't open it (another program", str(e.exception))
+            from tarsio import __main__ as cli
+            with mock.patch("sys.stderr"):
+                self.assertEqual(cli.main(["info", "--port", "COM7"]), 1)
+
     def test_serial_number(self):
         dev = self._connect({"COM3": ScriptedHand(), "COM4": ScriptedHand(fw=(2 << 24) | 0x000100)},
                             serial="65A5-FE9C-D3E2".lower().replace("-", ""), hand="left", start=False)

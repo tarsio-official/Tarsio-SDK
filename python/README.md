@@ -97,7 +97,7 @@ py -m venv $HOME\tarsio-env
 > **The package is `tarsio-sdk`; your code imports it as `tarsio`.** Don't `pip install tarsio`: that name belongs to
 > an unrelated project.
 
-- **It worked** when pip ends with `Successfully installed ... tarsio-sdk-0.1.0` and `tarsio info` lists your device.
+- **It worked** when pip ends with `Successfully installed ... tarsio-sdk-0.1.1` and `tarsio info` lists your device.
 - **Upgrade** with `pip install -U tarsio-sdk` (the same environment's `pip`). Running the block again is safe.
 - **From source** (the newest code, or to run the [examples](#examples)): `git clone
   https://github.com/tarsio-official/Tarsio-SDK.git`, then `pip install ./Tarsio-SDK/python` in place of
@@ -763,7 +763,7 @@ All the SDK's errors subclass `tarsio.HandError` (a `RuntimeError`):
 
 | Error | When |
 |---|---|
-| `tarsio.HandNotFound` | No device plugged in, none matches `hand=`/`serial=`, or more than one is plugged in and you didn't say which. |
+| `tarsio.HandNotFound` | No device plugged in, none matches `hand=`/`serial=`, more than one is plugged in and you didn't say which, or the port can't be opened (another program, like Tarsio Studio, is using the device). |
 | `tarsio.RezeroError` | A re-zero hold wasn't usable. The message says why. |
 | `tarsio.RecordingError` | A recording can't start (already recording, or under 200 MB free). |
 | `tarsio.HandError` | The device didn't answer, refused a command, or the USB link failed (e.g. it was unplugged). Or the device is newer than your SDK: the message says to update it (`pip install -U tarsio-sdk`). |
@@ -808,7 +808,7 @@ With two devices plugged in, tell the single-hand examples which to use: `python
 If you use the Tarsio SDK in your work, please cite it. GitHub's **"Cite this repository"** button (from
 [`CITATION.cff`](https://github.com/tarsio-official/Tarsio-SDK/blob/main/CITATION.cff)) gives APA and BibTeX; or:
 
-> Tarsio Technology. *Tarsio Python SDK* (version 0.1.0). https://github.com/tarsio-official/Tarsio-SDK
+> Tarsio Technology. *Tarsio Python SDK* (version 0.1.1). https://github.com/tarsio-official/Tarsio-SDK
 
 ## License
 

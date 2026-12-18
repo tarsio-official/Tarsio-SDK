@@ -27,7 +27,7 @@ from .skeleton import JOINT_NAMES, JOINT_ORDER, has_joints, joint_angles, joint_
 from .sync import ClockSync, sync
 from .types import FINGER_NAMES, FINGER_NUMBERS, Finger, Frame, HandInfo, HandOrientation, SubscriptionConfig, Zero
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = ["connect", "find_ports", "Hand", "HandError", "HandNotFound", "RecordingError", "RezeroError", "Frame",
            "Finger", "HandOrientation", "HandInfo", "Zero", "SubscriptionConfig", "FINGER_NAMES", "FINGER_NUMBERS",
            "transforms", "read", "save", "FrameFile", "Recorder", "Recordings", "start_recording",

@@ -96,7 +96,24 @@ def find_ports() -> list:
 def _open_serial(port: str):
     import serial
     # exclusive: on Linux and macOS a port another Hand already holds then fails to open instead of being shared
-    return serial.Serial(port, BAUD, timeout=0.05, rtscts=True, exclusive=True)
+    try:
+        return serial.Serial(port, BAUD, timeout=0.05, rtscts=True, exclusive=True)
+    except OSError as e:                # serial.SerialException is one: a HandError, like the SDK's other errors
+        raise HandNotFound(_open_error(port, e)) from e
+
+
+def _open_error(port: str, e: Exception) -> str:
+    """Why a port didn't open, and what to do: another program holding it (Windows says "Access is denied", Linux and
+    macOS "Could not exclusively lock port"), or no access to it on Linux."""
+    msg = str(e)
+    low = msg.lower()
+    if any(w in low for w in ("access is denied", "exclusively lock", "resource busy")):
+        hint = "another program, like Tarsio Studio, is using the device: close it and try again"
+    elif "permission denied" in low:
+        hint = "your user doesn't have access to the serial port"
+    else:
+        hint = "is the device plugged in?"
+    return f"{port}: can't open it ({hint}; {msg})"
 
 
 def _same_serial(a: str, b: str) -> bool:
@@ -121,7 +138,7 @@ def connect(port: Optional[str] = None, *, hand: Optional[str] = None, serial: O
             newer.append(p)
             continue
         except Exception as e:  # noqa: BLE001 (busy port, another kind of device, ...)
-            errors.append(f"{p}: {e}")
+            errors.append(str(e) if str(e).startswith(p) else f"{p}: {e}")
             continue
         if (hand is None or dev.info.hand == hand) and (serial is None or _same_serial(dev.info.serial, serial)):
             found.append(dev)
@@ -136,7 +153,7 @@ def connect(port: Optional[str] = None, *, hand: Optional[str] = None, serial: O
         raise _NewerDevice(f"{', '.join(newer)}: {_NEWER}")
     if not found:
         want = " ".join(x for x in (f"hand={hand}" if hand else "", f"serial={serial}" if serial else "") if x)
-        raise HandNotFound(f"no device with {want or 'a running device'} on {', '.join(ports)}"
+        raise HandNotFound((f"no device with {want} on " if want else "no device answered on ") + ", ".join(ports)
                            + (f" ({'; '.join(errors)})" if errors else ""))
     dev = found[0]
     if start:
