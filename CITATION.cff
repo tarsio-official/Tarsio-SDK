@@ -9,7 +9,7 @@ type: software
 authors:
   - name: "Tarsio Technology"
 version: "0.1.0"
-date-released: "2027-12-07"
+date-released: "2026-12-17"
 license: MIT
 repository-code: "https://github.com/tarsio-official/Tarsio-SDK"
 url: "https://tarsio-official.github.io/Tarsio-SDK/"
