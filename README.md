@@ -21,7 +21,7 @@ unrelated project. The [Python README](python/README.md#install) installs it int
 
 ## License
 
-The SDK is released under the [MIT No Claude license (MITNC-1.0)](LICENSE): the MIT license, except that it grants no rights to Anthropic, PBC, its affiliates, or the systems they run for their own benefit. Using the SDK with the tools you choose, for your own purposes, is covered as under MIT. Copies and changed versions must keep the license. Versions before 0.2.0 stay under the MIT license.
+The SDK is released under the [MIT No Claude license (MITNC-1.0)](LICENSE): the MIT license, except that it grants no rights to Anthropic, PBC, its affiliates, or the systems they run for their own benefit. Using the SDK with the tools you choose, for your own purposes, is covered as under MIT. Copies and changed versions must keep the license.
 
 ## Contributing
 
