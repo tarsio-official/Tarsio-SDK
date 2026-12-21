@@ -11,6 +11,7 @@ Every pose here is computed on the device; the SDK only reads it.
 """
 from __future__ import annotations
 
+import datetime
 from dataclasses import asdict, dataclass, field
 from typing import Optional
 
@@ -174,6 +175,37 @@ class HandInfo:
     firmware: str                      # "0.1.0"
     hand: Optional[str]                # "right" or "left", None if unknown
     build: str                         # the firmware build ID (for support)
+
+
+@dataclass(frozen=True)
+class Accuracy:
+    """A fingertip's accuracy, measured when it was calibrated at the factory and kept on the device
+    (Hand.accuracy()).
+
+    Attributes:
+        finger: "thumb", "index", "middle", "ring" or "pinky".
+        position_um: position accuracy, micrometers rms; None if the calibration didn't measure it.
+        repeatability_um: position repeatability, micrometers; None if the calibration didn't measure it.
+        angle_deg: orientation accuracy, degrees rms; None if the calibration didn't measure it.
+        angle_fused: angle_deg was measured on the fused pose (the measurement combined with the fingertip's motion
+            sensor), the one frames carry when Finger.fused is True; else on the measurement alone.
+        calibrated_unix: when the finger was calibrated (Unix time, seconds).
+    """
+    finger: str
+    position_um: Optional[float]       # micrometers rms
+    repeatability_um: Optional[float]  # micrometers
+    angle_deg: Optional[float]         # degrees rms
+    angle_fused: bool                  # angle_deg is the fused pose's
+    calibrated_unix: int               # Unix time, s
+
+    @property
+    def calibrated_at(self) -> datetime.datetime:
+        """When the finger was calibrated, as a UTC datetime."""
+        return datetime.datetime.fromtimestamp(self.calibrated_unix, tz=datetime.timezone.utc)
+
+    def to_dict(self) -> dict:
+        """Plain dict form (for JSON)."""
+        return asdict(self)
 
 
 @dataclass(frozen=True)

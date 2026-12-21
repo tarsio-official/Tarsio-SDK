@@ -1,5 +1,6 @@
 """Command line: `tarsio info | stream | record | convert | rezero | idle | wake` (or python -m tarsio ...).
 
+    tarsio info                                   the device, its status and each fingertip's measured accuracy
     tarsio record -o session.csv --seconds 30     record frames to a file (.csv, .tsv, .txt or .jsonl; Ctrl+C stops)
     tarsio record -o session.csv --hand both      both hands until Ctrl+C: session_left.csv and session_right.csv
     tarsio convert session.csv -o session.jsonl   write a frame file again in another format
@@ -50,6 +51,21 @@ def _record_both(a) -> int:
         for h in hands:
             h.close()
     return 0
+
+
+def _accuracy_lines(acc: dict) -> str:
+    """hand.accuracy() as lines: each finger's accuracy measured at its calibration, and when."""
+    if not any(acc.values()):
+        return "accuracy: the device holds no accuracy figures"
+    rows = ["accuracy (measured at calibration):"]
+    for n, x in acc.items():
+        if x is None:
+            rows.append(f"  {n:<6}  --")
+            continue
+        pos = f"{x.position_um:.0f} um rms" if x.position_um is not None else "-- um"
+        ang = f"{x.angle_deg:.2f} deg rms" if x.angle_deg is not None else "-- deg"
+        rows.append(f"  {n:<6}  {pos:>11}  {ang:>13}  calibrated {x.calibrated_at:%Y-%m-%d}")
+    return "\n".join(rows)
 
 
 def main(argv=None) -> int:
@@ -108,6 +124,7 @@ def main(argv=None) -> int:
             if a.command == "info":
                 print(dev.info)
                 print(dev.status())
+                print(_accuracy_lines(dev.accuracy()))
             elif a.command == "stream":
                 for f in dev.frames(seconds=5.0 if a.seconds is None else a.seconds):
                     if a.json:

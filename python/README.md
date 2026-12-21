@@ -1,5 +1,7 @@
 # tarsio: the Tarsio Python SDK
 
+[![License: MIT No Claude](https://img.shields.io/badge/license-MIT%20No%20Claude-blue)](https://github.com/tarsio-official/Tarsio-SDK/blob/main/python/LICENSE)
+
 Read live hand tracking from a Tarsio device in a few lines of Python: where each fingertip is, how it is turned, how
 the whole hand is turned in the room, and a status for every finger that tells you when to trust it. The SDK can also
 *re-zero* the hand (use a pose you choose as the zero for later readings), record to a file, and put the device to
@@ -40,7 +42,7 @@ Deeper reference (coordinate frames, file format, the full API) is in [Documenta
 - [Coordinate frames](#coordinate-frames) · [Coordinate helpers](#coordinate-helpers) · [Defining your own origin](#defining-your-own-origin)
 
 **Reading the hand**
-- [Reading frames](#reading-frames) · [What a frame holds](#what-a-frame-holds) · [Per-finger status](#per-finger-status) · [Re-zero](#re-zero) · [Sleep (idle)](#sleep-idle) · [Two hands](#two-hands)
+- [Reading frames](#reading-frames) · [What a frame holds](#what-a-frame-holds) · [Per-finger status](#per-finger-status) · [Measured accuracy](#measured-accuracy) · [Re-zero](#re-zero) · [Sleep (idle)](#sleep-idle) · [Two hands](#two-hands)
 
 **Recording and data**
 - [Recording to a file](#recording-to-a-file) · [Joint angles and datasets](#joint-angles-and-datasets)
@@ -97,7 +99,7 @@ py -m venv $HOME\tarsio-env
 > **The package is `tarsio-sdk`; your code imports it as `tarsio`.** Don't `pip install tarsio`: that name belongs to
 > an unrelated project.
 
-- **It worked** when pip ends with `Successfully installed ... tarsio-sdk-0.1.1` and `tarsio info` lists your device.
+- **It worked** when pip ends with `Successfully installed ... tarsio-sdk-0.2.0` and `tarsio info` lists your device.
 - **Upgrade** with `pip install -U tarsio-sdk` (the same environment's `pip`). Running the block again is safe.
 - **From source** (the newest code, or to run the [examples](#examples)): `git clone
   https://github.com/tarsio-official/Tarsio-SDK.git`, then `pip install ./Tarsio-SDK/python` in place of
@@ -173,7 +175,7 @@ sensors sit in a mount of yours), then add [re-zeroing](#re-zero), [recording](#
 
 | Command | What it does |
 |---|---|
-| `tarsio info` | Lists every device plugged in: its hand, firmware and serial number |
+| `tarsio info` | Lists every device plugged in: its hand, firmware and serial number, and each fingertip's [measured accuracy](#measured-accuracy) |
 | `tarsio stream` | Prints the five fingertip positions (mm) for 5 s (`--seconds`; `--rate`, default 30 lines a second) |
 | `tarsio stream --json` | One JSON object per frame, for piping into other tools |
 | `tarsio record -o session.csv` | Saves frames to a file until Ctrl+C (`--seconds` for a set time): see [Recording](#recording-to-a-file) |
@@ -552,6 +554,35 @@ for frame in hand.frames():
 The whole hand has two flags of its own: `frame.hand.orientation is None` means the device doesn't have the hand's
 orientation yet (just after startup); `frame.hand.still` is `True` while the hand is held still.
 
+## Measured accuracy
+
+Each fingertip's accuracy is measured when the device is calibrated at the factory, and the device keeps the figures.
+`hand.accuracy()` reads them: a dict from finger name to an `Accuracy`, thumb to pinky.
+
+```python
+for name, acc in hand.accuracy().items():
+    if acc is None:
+        print(name, "no figures on the device")
+        continue
+    print(f"{name}: ±{acc.position_um:.0f} µm, ±{acc.angle_deg:.2f}°, calibrated {acc.calibrated_at:%Y-%m-%d}")
+```
+
+| Field | Unit | Meaning |
+|---|---|---|
+| `position_um` | µm rms | Position accuracy, measured at the calibration |
+| `repeatability_um` | µm | Position repeatability, measured at the calibration |
+| `angle_deg` | ° rms | Orientation accuracy, measured at the calibration |
+| `angle_fused` | | `True` when `angle_deg` was measured on the fused pose, the one frames carry when `fused` is `True` |
+| `calibrated_unix`, `calibrated_at` | | When the finger was calibrated: Unix time, and the same as a UTC `datetime` |
+
+A figure the calibration didn't measure is `None`. A finger is `None` when the device holds no figures for it: it was
+calibrated before the device kept them, or isn't calibrated. With a firmware older than the figures, every finger is
+`None`. The figures are read once per connection; streaming carries on while they are read. `HandPair.accuracy()` gives
+both hands' as `{side: ...}`.
+
+Every recording's description (`session.csv.meta.json`) carries the figures too, under `device` → `accuracy`, so a
+dataset keeps the accuracy of the device that recorded it.
+
 ## Re-zero
 
 Re-zero is about the hand as a whole, not the fingertip sensors. `hand.rezero()` records the pose the hand holds now
@@ -808,11 +839,11 @@ With two devices plugged in, tell the single-hand examples which to use: `python
 If you use the Tarsio SDK in your work, please cite it. GitHub's **"Cite this repository"** button (from
 [`CITATION.cff`](https://github.com/tarsio-official/Tarsio-SDK/blob/main/CITATION.cff)) gives APA and BibTeX; or:
 
-> Tarsio Technology. *Tarsio Python SDK* (version 0.1.1). https://github.com/tarsio-official/Tarsio-SDK
+> Tarsio Technology. *Tarsio Python SDK* (version 0.2.0). https://github.com/tarsio-official/Tarsio-SDK
 
 ## License
 
-[MIT](https://github.com/tarsio-official/Tarsio-SDK/blob/main/python/LICENSE)
+[MIT No Claude (MITNC-1.0)](https://github.com/tarsio-official/Tarsio-SDK/blob/main/python/LICENSE): the MIT license, except that it grants no rights to Anthropic, PBC, its affiliates, or the systems they run for their own benefit. Using the SDK with the tools you choose, for your own purposes, is covered as under MIT. Copies and changed versions must keep the license. Versions before 0.2.0 stay under the MIT license.
 
 ## Development
 

@@ -13,7 +13,8 @@ A recording's format follows the file's suffix (or pass `format=`):
 | `.tsv`, `.txt` | tab-separated values — the same, tabs instead of commas |
 | `.jsonl` | JSON Lines — one JSON object per line, nested like `frame.to_dict()` |
 
-Beside every file the SDK writes a description, `session.csv.meta.json`: the device (`serial`, `hand`, `firmware`), when
+Beside every file the SDK writes a description, `session.csv.meta.json`: the device (`serial`, `hand`, `firmware`, and `accuracy`, each fingertip's accuracy measured at its calibration, when the
+device has the figures), when
 the session started (clock time and Unix time), the frame count and duration, the conventions, and every column with its
 unit and meaning. `tarsio.read(path)` returns a `FrameFile` whose `.meta` is this description and whose frames are the
 same `Frame` objects the device gives.

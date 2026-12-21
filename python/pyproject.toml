@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tarsio-sdk"
-version = "0.1.1"
+version = "0.2.0"
 description = "Live hand tracking from Tarsio devices: finger poses, hand orientation, per-finger status, re-zero, idle"
 dynamic = ["readme"]          # README.md with full image URLs for PyPI: see setup.py
 authors = [{ name = "Tarsio Technology", email = "tarsio.tech@outlook.com" }]
-license = "MIT"
+license = "LicenseRef-MITNC-1.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.9"
 dependencies = ["pyserial>=3.5"]

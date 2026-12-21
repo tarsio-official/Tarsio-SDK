@@ -13,9 +13,9 @@ account. It takes a minute and covers all your later pull requests. We can't acc
 What it means for you:
 
 - **You keep the copyright** in your work, and can use it however you like.
-- **Principle Semiconductor Hong Kong Limited may use, change and license your contribution:** under the SDK's MIT
-  license today, and under a different license if we change it later.
-- **Released versions stay MIT.** A license change would apply only to later versions. Versions already released under the MIT license stay under it for everyone who has a copy.
+- **Principle Semiconductor Hong Kong Limited may use, change and license your contribution:** under the SDK's MIT No
+  Claude license (MITNC-1.0) today, and under a different license if we change it later.
+- **Released versions keep their license.** Versions before 0.2.0 were released under the MIT license and stay under it for everyone who has a copy. A later license change would also apply only to later versions.
 
 **If you write code for an employer or a university,** they may own what you write (many employment contracts and
 university policies say so). Check with them before you sign. If they need to sign for you, email
@@ -77,4 +77,4 @@ Don't open a public issue. Email tarsio.tech@outlook.com with "Security" in the 
 
 ## License
 
-The SDK is released under the [MIT license](LICENSE). By contributing, you license your contribution to Principle Semiconductor Hong Kong Limited under the [CLA](https://github.com/tarsio-official/Tarsio-SDK/blob/main/CLA.md).
+The SDK is released under the [MIT No Claude license (MITNC-1.0)](LICENSE). By contributing, you license your contribution to Principle Semiconductor Hong Kong Limited under the [CLA](https://github.com/tarsio-official/Tarsio-SDK/blob/main/CLA.md).

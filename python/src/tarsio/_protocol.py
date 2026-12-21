@@ -21,9 +21,11 @@ MAX_PAYLOAD = 1024
 # frame types
 T_PING, T_INFO = 0x01, 0x02
 T_STREAM, T_STATUS, T_MEASURE = 0x21, 0x22, 0x24
+T_ACCURACY = 0x2F                # u8 finger slot 0-4 -> that fingertip's accuracy figures
 T_HAND_FRAME = 0x44
 
 STATUS_OK = 0
+STATUS_UNKNOWN = 4             # the device doesn't know the command (an older firmware)
 
 STREAM_OFF, STREAM_ON = 0, 5
 MODE_READY = 1
@@ -37,6 +39,13 @@ INFO_MAGIC = 0x4F464E49
 INFO_PROTO_SERIAL = 2
 # STATUS: uptime and the measuring state (the rest is ignored)
 STATUS_HEAD_FMT = "<I3xB"
+
+# ACCURACY: a fingertip's accuracy figures, measured when it was calibrated and kept on the device. 32 B: flags,
+# which pose the angle figure is for, the calibration's Unix time, position (um rms), repeatability (um), angle
+# (deg rms); a figure the calibration didn't give is NaN
+ACCURACY_FMT = "<BB2xIfff12x"
+ACCURACY_SIZE = struct.calcsize(ACCURACY_FMT)
+ACC_VALID, ACC_ANGLE_FUSED = 0x01, 0x01
 
 # the hand frame: a 12-byte header, 5 fingers, the hand orientation. 100 B.
 HAND_HDR_FMT = "<IIBB2x"                         # counter, device time (us), frame flags, button
@@ -142,6 +151,22 @@ def parse_info(data: bytes) -> dict:
 def parse_status_head(data: bytes) -> dict:
     up, acq = struct.unpack_from(STATUS_HEAD_FMT, data)
     return dict(uptime_ms=up, acq=acq)
+
+
+def parse_accuracy(data: bytes):
+    """ACCURACY payload -> {position_um, repeatability_um, angle_deg, angle_fused, calibrated_unix} (a figure the
+    calibration didn't give: None), or None when the device holds no figures for the finger."""
+    data = bytes(data)
+    if len(data) < ACCURACY_SIZE:
+        return None
+    valid, flags, when, pos, rep, ang = struct.unpack_from(ACCURACY_FMT, data)
+    if not valid & ACC_VALID:
+        return None
+
+    def fig(v):
+        return float(v) if math.isfinite(v) else None
+    return dict(position_um=fig(pos), repeatability_um=fig(rep), angle_deg=fig(ang),
+                angle_fused=bool(flags & ACC_ANGLE_FUSED), calibrated_unix=int(when))
 
 
 def _unit(qi) -> tuple:

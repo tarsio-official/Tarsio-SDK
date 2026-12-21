@@ -688,5 +688,96 @@ class RecordingTest(unittest.TestCase):
             cli.main(["stream", "--hand", "both"])
 
 
+
+def _accuracy_payload(pos, rep, ang, when=1765000000, fused=True, valid=True):
+    nan = float("nan")
+    return struct.pack(P.ACCURACY_FMT, P.ACC_VALID if valid else 0, P.ACC_ANGLE_FUSED if fused else 0, when,
+                       nan if pos is None else pos, nan if rep is None else rep, nan if ang is None else ang)
+
+
+class AccuracyHand(ScriptedHand):
+    """A ScriptedHand that keeps accuracy figures per finger slot (figures: slot -> payload), or refuses the command
+    as an older firmware does (unknown=True)."""
+
+    def __init__(self, figures=None, unknown=False, **kw):
+        super().__init__(**kw)
+        self.figures, self.unknown, self.asked = figures or {}, unknown, []
+
+    def write(self, data):
+        rest = bytearray()
+        for ftype, seq, payload in P.Decoder().feed(data):
+            if ftype != P.T_ACCURACY:
+                rest += P.encode(ftype, seq, payload)
+                continue
+            self.asked.append(payload[0])
+            status = P.STATUS_UNKNOWN if self.unknown else 0
+            body = b"" if self.unknown else self.figures.get(payload[0], _accuracy_payload(None, None, None, valid=False))
+            with self.lock:
+                self.out += _encode(ftype | P.RESPONSE, seq, bytes([status]) + body, self.link_version)
+        if rest:
+            super().write(bytes(rest))
+
+
+class AccuracyTest(unittest.TestCase):
+    """Hand.accuracy(): each fingertip's accuracy figures, measured at its calibration and kept on the device."""
+
+    def test_figures_by_finger_name(self):
+        # right hand: slot 0 is the index, slot 4 the thumb; slot 2 (middle) has no figures; slot 1 lacks repeatability
+        s = AccuracyHand({0: _accuracy_payload(18.0, 6.5, 0.31), 1: _accuracy_payload(22.0, None, 0.42, fused=False),
+                          3: _accuracy_payload(25.0, 7.0, 0.5), 4: _accuracy_payload(30.0, 9.0, 0.8)})
+        with tarsio.Hand(s, port="sim", start=False) as dev:
+            acc = dev.accuracy()
+            self.assertEqual(list(acc), list(tarsio.FINGER_NAMES))
+            self.assertIsInstance(acc["index"], tarsio.Accuracy)
+            self.assertAlmostEqual(acc["index"].position_um, 18.0)
+            self.assertAlmostEqual(acc["index"].angle_deg, 0.31, places=5)
+            self.assertTrue(acc["index"].angle_fused)
+            self.assertIsNone(acc["middle"].repeatability_um)
+            self.assertFalse(acc["middle"].angle_fused)
+            self.assertIsNone(acc["ring"])
+            self.assertAlmostEqual(acc["thumb"].position_um, 30.0)
+            self.assertEqual(acc["pinky"].calibrated_at.year, 2025)
+            dev.accuracy()                                  # read once per connection
+            self.assertEqual(s.asked, [0, 1, 2, 3, 4])
+
+    def test_left_hand_slots(self):
+        s = AccuracyHand({0: _accuracy_payload(11.0, 1.0, 0.1)}, fw=(2 << 24) | 0x000100)
+        with tarsio.Hand(s, port="sim", start=False) as dev:
+            acc = dev.accuracy()
+            self.assertAlmostEqual(acc["pinky"].position_um, 11.0)      # left hand: slot 0 is the pinky
+            self.assertIsNone(acc["index"])
+
+    def test_older_firmware(self):
+        with tarsio.Hand(AccuracyHand(unknown=True), port="sim", start=False) as dev:
+            self.assertEqual(dev.accuracy(), {n: None for n in tarsio.FINGER_NAMES})
+
+    def test_recording_carries_the_figures(self):
+        import tempfile
+        s = AccuracyHand({0: _accuracy_payload(18.0, 6.5, 0.31)})
+        with tempfile.TemporaryDirectory() as d, tarsio.Hand(s, port="sim") as dev:
+            meta = dev.record(Path(d) / "a.csv", count=3)
+            acc = meta["device"]["accuracy"]
+            self.assertAlmostEqual(acc["index"]["position_um"], 18.0)
+            self.assertIsNone(acc["thumb"])
+            self.assertEqual(tarsio.read(Path(d) / "a.csv").meta["device"]["accuracy"], acc)
+            rec = dev.start_recording(Path(d) / "b.jsonl", count=3)
+            rec.wait()
+            self.assertIn("accuracy", rec.stop()["device"])
+
+    def test_no_figures_no_entry(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d, tarsio.Hand(AccuracyHand(unknown=True), port="sim") as dev:
+            self.assertNotIn("accuracy", dev.record(Path(d) / "a.csv", count=3)["device"])
+
+    def test_cli_lines(self):
+        from tarsio.__main__ import _accuracy_lines
+        acc = {n: None for n in tarsio.FINGER_NAMES}
+        self.assertIn("no accuracy figures", _accuracy_lines(acc))
+        acc["index"] = tarsio.Accuracy("index", 18.4, None, 0.314, True, 1765000000)
+        out = _accuracy_lines(acc)
+        self.assertIn("18 um rms", out)
+        self.assertIn("0.31 deg rms", out)
+
+
 if __name__ == "__main__":
     unittest.main()

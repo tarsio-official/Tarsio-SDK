@@ -27,6 +27,8 @@ rest.
 
 ::: tarsio.HandOrientation
 
+::: tarsio.Accuracy
+
 ::: tarsio.SubscriptionConfig
 
 ## Coordinate helpers

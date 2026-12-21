@@ -75,9 +75,21 @@ def _source() -> str:
     return f"Tarsio Python SDK {__version__}"
 
 
-def device_details(info) -> dict:
-    """What a file's description says about the device (a HandInfo): its serial number, hand and firmware."""
-    return {"serial": info.serial, "hand": info.hand, "firmware": info.firmware} if info is not None else {}
+def device_details(info, accuracy: Optional[dict] = None) -> dict:
+    """What a file's description says about the device (a HandInfo): its serial number, hand and firmware, and the
+    fingertips' measured accuracy when the device has it (Hand._meta_accuracy: {finger: figures or None})."""
+    if info is None:
+        return {}
+    out = {"serial": info.serial, "hand": info.hand, "firmware": info.firmware}
+    if accuracy:
+        out["accuracy"] = accuracy
+    return out
+
+
+def _meta_accuracy(hand) -> Optional[dict]:
+    """The hand's accuracy for a file's description (None for an object that isn't a Hand, or has none)."""
+    f = getattr(hand, "_meta_accuracy", None)
+    return f() if callable(f) else None
 
 
 def frame_dict(frame: Frame) -> dict:
@@ -214,7 +226,7 @@ class Recorder:
         self._disk.refuse()
         zeroed = hand.zero is not None if zeroed is None else bool(zeroed)
         self._w = X.Writer(path, format, zeroed=zeroed, every=every, keep_invalid=keep_invalid,
-                           device=device_details(hand.info), source=_source())
+                           device=device_details(hand.info, _meta_accuracy(hand)), source=_source())
         # epoch: a shared host-clock (time.monotonic) reference so several hands recorded together land on ONE
         # timeline. When set, each frame's time_s is its host_time minus the epoch (the same for every hand), instead
         # of each file's own device clock. tarsio.start_recording() / HandPair.record() pass one epoch to every hand.

@@ -8,9 +8,9 @@ abstract: >-
 type: software
 authors:
   - name: "Tarsio Technology"
-version: "0.1.1"
-date-released: "2026-12-18"
-license: MIT
+version: "0.2.0"
+date-released: "2026-12-21"
+license-url: "https://github.com/tarsio-official/Tarsio-SDK/blob/main/LICENSE"
 repository-code: "https://github.com/tarsio-official/Tarsio-SDK"
 url: "https://tarsio-official.github.io/Tarsio-SDK/"
 keywords:

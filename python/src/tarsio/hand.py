@@ -23,8 +23,8 @@ from typing import Callable, Iterator, Optional
 from . import _protocol as P
 from . import export as X
 from ._math import qangle_deg, qconj, qmean, qmul, vmean, vnorm, vsub
-from .types import (FINGER_NAMES, FINGER_NUMBERS, Finger, Frame, HandInfo, HandOrientation, SubscriptionConfig, Zero,
-                    _wire_order)
+from .types import (FINGER_NAMES, FINGER_NUMBERS, Accuracy, Finger, Frame, HandInfo, HandOrientation, SubscriptionConfig,
+                    Zero, _wire_order)
 
 BAUD = 3_000_000
 USB_VID, USB_PID = 0x10C4, 0xEA60          # how the device shows up on USB
@@ -166,7 +166,7 @@ def connect(port: Optional[str] = None, *, hand: Optional[str] = None, serial: O
 
 
 _COMMANDS = {P.T_PING: "ping", P.T_INFO: "device info", P.T_STREAM: "streaming on/off",
-             P.T_STATUS: "status", P.T_MEASURE: "measuring on/off"}
+             P.T_STATUS: "status", P.T_MEASURE: "measuring on/off", P.T_ACCURACY: "accuracy"}
 
 
 def _hand_from_fw(fw: int) -> Optional[str]:
@@ -198,6 +198,7 @@ class Hand:
         self._latest_cv = threading.Condition()
         self._zero: Optional[Zero] = None
         self._recording = None                  # the recording start_recording() started (files.Recorder)
+        self._accuracy: Optional[dict] = None   # accuracy()'s answer, read once per connection
         self._last_counter: Optional[int] = None
         self._stop = threading.Event()
         self._error: Optional[BaseException] = None
@@ -270,6 +271,44 @@ class Hand:
         state = {P.ACQ_STOPPED: "stopped", P.ACQ_RUNNING: "running", P.ACQ_IDLE: "idle"}.get(s["acq"], str(s["acq"]))
         return {"uptime_ms": s["uptime_ms"], "state": state}
 
+    def accuracy(self) -> dict:
+        """Each fingertip's accuracy, measured when it was calibrated at the factory and kept on the device:
+        {finger name: Accuracy}, thumb to pinky. A finger maps to None when the device holds no figures for it (it
+        isn't calibrated, or it was calibrated before the device kept its figures); every finger does with a firmware
+        older than the figures. Read from the device once per connection (the calibration doesn't change while
+        connected); streaming carries on meanwhile.
+
+            for name, acc in hand.accuracy().items():
+                if acc:
+                    print(name, acc.position_um, "um rms", acc.angle_deg, "deg rms", acc.calibrated_at)
+        """
+        if self._accuracy is None:
+            got = {}
+            for slot, name in enumerate(self._wire):
+                try:
+                    data = self._request(P.T_ACCURACY, bytes([slot]))
+                except HandError as e:
+                    if getattr(e, "status", None) != P.STATUS_UNKNOWN:
+                        raise
+                    got = {}                    # an older firmware: no figures for any finger
+                    break
+                a = P.parse_accuracy(data)
+                got[name] = None if a is None else Accuracy(finger=name, **a)
+            self._accuracy = {n: got.get(n) for n in FINGER_NAMES}
+        return dict(self._accuracy)
+
+    def _meta_accuracy(self) -> Optional[dict]:
+        """accuracy() for a file's description: {finger: figures dict or None}, or None when the device has no
+        figures at all or doesn't answer (a recording never fails for want of them)."""
+        try:
+            acc = self.accuracy()
+        except HandError:
+            return None
+        if not any(acc.values()):
+            return None
+        return {n: (None if a is None else {k: v for k, v in a.to_dict().items() if k != "finger"})
+                for n, a in acc.items()}
+
     # ---- frames ---------------------------------------------------------------------------------
     def latest(self, timeout: float = 1.0) -> Frame:
         """The newest frame; waits up to timeout for the first one."""
@@ -340,7 +379,8 @@ class Hand:
         disk = _DiskWatch(path, MIN_FREE_MB if min_free_mb is None else min_free_mb)
         disk.refuse()
         w = X.Writer(path, format, zeroed=self._zero is not None if zeroed is None else zeroed, every=every,
-                     keep_invalid=keep_invalid, device=device_details(self.info), source=_source())
+                     keep_invalid=keep_invalid, device=device_details(self.info, self._meta_accuracy()),
+                     source=_source())
         reason = "stopped"
         try:
             for f in self.frames(seconds=seconds, count=count, timeout=timeout):
@@ -522,7 +562,9 @@ class Hand:
             self._raise_if_failed()
             raise HandError(f"the link closed before the device answered ({what})")
         if status != P.STATUS_OK:
-            raise HandError(f"the device refused {what} (error {status})")
+            err = HandError(f"the device refused {what} (error {status})")
+            err.status = status
+            raise err
         return data
 
     def _keepalive(self) -> None:

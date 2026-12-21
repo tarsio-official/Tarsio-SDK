@@ -147,6 +147,10 @@ class HandPair:
         """{side: Hand.status()} for every connected hand."""
         return {s: h.status() for s, h in self.hands.items()}
 
+    def accuracy(self) -> dict:
+        """{side: Hand.accuracy()} for every connected hand: each fingertip's accuracy, measured at its calibration."""
+        return {s: h.accuracy() for s, h in self.hands.items()}
+
     # ---- recording (both hands, one clock) ------------------------------------------------------
     def start_recording(self, path, format: Optional[str] = None, *, combined: bool = False, **kw):
         """Record both hands in the background, sharing this pair's clock so the data is aligned. By default a file per

@@ -10,6 +10,7 @@
                 print(index.position, index.quaternion)
             print(frame.hand.orientation)        # the whole hand's orientation in the room
         hand.rezero()                            # hold the hand flat and still for ~1.5 s
+        print(hand.accuracy())                   # each fingertip's accuracy, measured at its calibration
         hand.idle()                              # sleep until hand.wake()
 
 Save frames for other programs: hand.record("session.csv", seconds=10) (or .tsv, .txt, .jsonl), or
@@ -25,11 +26,12 @@ from .hand import Hand, HandError, HandNotFound, RecordingError, RezeroError, co
 from .pair import HandPair, PairFrame, connect_both
 from .skeleton import JOINT_NAMES, JOINT_ORDER, has_joints, joint_angles, joint_positions, joint_vector
 from .sync import ClockSync, sync
-from .types import FINGER_NAMES, FINGER_NUMBERS, Finger, Frame, HandInfo, HandOrientation, SubscriptionConfig, Zero
+from .types import (FINGER_NAMES, FINGER_NUMBERS, Accuracy, Finger, Frame, HandInfo, HandOrientation, SubscriptionConfig,
+                    Zero)
 
-__version__ = "0.1.1"
+__version__ = "0.2.0"
 __all__ = ["connect", "find_ports", "Hand", "HandError", "HandNotFound", "RecordingError", "RezeroError", "Frame",
-           "Finger", "HandOrientation", "HandInfo", "Zero", "SubscriptionConfig", "FINGER_NAMES", "FINGER_NUMBERS",
+           "Finger", "HandOrientation", "HandInfo", "Zero", "Accuracy", "SubscriptionConfig", "FINGER_NAMES", "FINGER_NUMBERS",
            "transforms", "read", "save", "FrameFile", "Recorder", "Recordings", "start_recording",
            "connect_both", "HandPair", "PairFrame", "sync", "ClockSync", "read_combined", "CombinedFile",
            "skeleton", "joint_angles", "joint_vector", "joint_positions", "has_joints", "JOINT_ORDER", "JOINT_NAMES",
